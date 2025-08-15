@@ -1,0 +1,50 @@
+# SystemC/TLM용 깔끔·일관 포맷 (clang-format 14+ 권장)
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: Cpp17
+ColumnLimit: 100
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
+ContinuationIndentWidth: 4
+PointerAlignment: Left
+SpaceBeforeParens: ControlStatements
+AllowShortFunctionsOnASingleLine: Empty
+BreakBeforeBraces: Attach
+BraceWrapping:
+  AfterClass: false
+  AfterControlStatement: false
+  AfterFunction: false
+  AfterNamespace: false
+  BeforeCatch: false
+  BeforeElse: false
+NamespaceIndentation: None
+AlignAfterOpenBracket: Align
+AlignConsecutiveAssignments: Consecutive
+AlignConsecutiveDeclarations: None
+AlignOperands: Align
+ReflowComments: true
+SortIncludes: true
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<systemc'
+    Priority: 1
+    SortPriority: 0
+  - Regex: '^<tlm'
+    Priority: 2
+    SortPriority: 0
+  - Regex: '^<.*>'
+    Priority: 3
+    SortPriority: 0
+  - Regex: '^"src/.*"'
+    Priority: 4
+    SortPriority: 0
+  - Regex: '^".*"'
+    Priority: 5
+    SortPriority: 0
+SortUsingDeclarations: true
+# SystemC 매크로가 들여쓰기 망치지 않도록(없어도 되지만 있으면 안정적)
+StatementMacros:
+  - SC_MODULE
+  - SC_CTOR
+  - SC_HAS_PROCESS

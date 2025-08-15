@@ -1,0 +1,64 @@
+# 조용하지만 날카로운 정적 점검 세트
+Checks: >
+  clang-analyzer-*,                # 정적 분석기 전체
+  bugprone-*,                      # 흔한 버그 패턴
+  performance-*,                   # 사소한 성능 이슈
+  readability-*,                   # 가독성(복잡도 포함)
+  modernize-*,                     # C++17 권장 패턴
+  misc-*,
+  -readability-magic-numbers,      # 과잡음
+  -readability-implicit-bool-conversion,
+  -modernize-use-trailing-return-type,
+  -bugprone-easily-swappable-parameters # TLM 콜백에 과민
+
+WarningsAsErrors: '*'
+HeaderFilterRegex: '^(src|include|tests)/'
+AnalyzeTemporaryDtors: false
+FormatStyle: none
+User: dev
+
+CheckOptions:
+  # 함수 복잡도 상한(필요시 조절)
+  - key: readability-function-cognitive-complexity.Threshold
+    value: '25'
+
+  # override 강제
+  - key: modernize-use-override.IgnoreDestructors
+    value: '0'
+
+  # 식별자 네이밍(팀 취향 맞춰 바꾸세요)
+  - key: readability-identifier-naming.TypeCase
+    value: PascalCase
+  - key: readability-identifier-naming.ClassCase
+    value: PascalCase
+  - key: readability-identifier-naming.StructCase
+    value: PascalCase
+  - key: readability-identifier-naming.EnumCase
+    value: PascalCase
+  - key: readability-identifier-naming.FunctionCase
+    value: camelBack
+  - key: readability-identifier-naming.VariableCase
+    value: camelBack
+  - key: readability-identifier-naming.PrivateMemberCase
+    value: camelBack
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: '_'
+  - key: readability-identifier-naming.ConstexprVariablePrefix
+    value: 'k'
+  - key: readability-identifier-naming.ConstexprVariableCase
+    value: CamelCase
+  - key: readability-identifier-naming.GlobalConstantPrefix
+    value: 'k'
+  - key: readability-identifier-naming.GlobalConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.MacroDefinitionCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.NamespaceCase
+    value: lower_case
+
+# 컴파일러 인자(해당 경로는 프로젝트에 맞게 수정)
+ExtraArgs:
+  - -std=c++17
+  - -I$HOME/systemc_install/include
+  - -Isrc
+  - -Iinclude

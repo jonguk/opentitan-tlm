@@ -1,0 +1,33 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# 기본(문서)
+[*.{md,txt}]
+indent_style = space
+indent_size = 2
+max_line_length = 100
+
+# C/C++
+[*.{h,hpp,hh,hxx,c,cc,cpp,cxx}]
+indent_style = space
+indent_size = 2
+continuation_indent_size = 4
+
+# Python(툴링/코드젠)
+[*.py]
+indent_style = space
+indent_size = 4
+
+# YAML/JSON(설정/메타)
+[*.{yml,yaml,json}]
+indent_style = space
+indent_size = 2
+
+# Makefile은 탭 유지
+[Makefile]
+indent_style = tab

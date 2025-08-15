@@ -1,0 +1,29 @@
+# Project rules for GPT (Cursor)
+- You are generating **SystemC TLM-2.0 LT** models for OpenTitan IP.
+- Timing is abstracted: use `b_transport()` only; set `delay = SC_ZERO_TIME`.
+- TL-UL mapping is defined in docs/ground_truth/tlul_mapping.md — DO NOT improvise.
+- Registers must be generated from `tools/gen_regs.py` output; never hand-code offsets.
+- Respect comportable semantics: W1C/W0C, shadowed fields, interrupts/alerts.
+- All new code MUST include:
+  1) a top-of-file comment with purpose & assumptions,
+  2) `// TODO:` hooks where timing could be added later,
+  3) unit tests in `tests/gtests/` or an explicit note why not testable.
+
+- When editing an existing file: make the **minimal diff** and include a summary.
+- When adding a module: also create its test and CMake target in the same edit.
+- If uncertain about behavior, produce a failing test that documents the question.
+
+Code style:
+- C++17, TLM 2.0, no exceptions in hot paths.
+- Prefer `std::array`, `span`-like APIs, and small POD structs.
+- Enable -Wall -Wextra -Werror; clang-tidy fixes allowed.
+
+Outputs:
+- Always show compile/run commands to validate changes.
+- Avoid pseudo-code unless explicitly asked.
+
+Small habits
+- Keep a decision log (docs/DECISIONS.md) and make GPT append entries when it chooses a design tradeoff.
+- Promote any surprise you see from GPT into the ground_truth docs
+- Never let GPT touch more than two files per edit unless you’re scaffolding a brand-new module with matching tests
+
